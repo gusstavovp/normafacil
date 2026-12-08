@@ -2,18 +2,15 @@ name: Publicar NormaFácil
 on:
   push:
     branches: [main]
-    paths: [site-0.7.2.zip, .github/workflows/pages.yml]
+    paths: [site-0.7.3.zip, .github/workflows/pages.yml]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: github-pages
   cancel-in-progress: false
-
 jobs:
   pages:
     runs-on: ubuntu-latest
@@ -22,7 +19,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q site-0.7.2.zip -d dist
+      - run: unzip -q site-0.7.3.zip -d dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
