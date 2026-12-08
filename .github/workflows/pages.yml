@@ -2,7 +2,7 @@ name: Publicar NormaFácil
 on:
   push:
     branches: [main]
-    paths: [site-0.8.0.zip, .github/workflows/pages.yml]
+    paths: [site-0.8.1.zip, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q site-0.8.0.zip -d dist
+      - run: unzip -q site-0.8.1.zip -d dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
